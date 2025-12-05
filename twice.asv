@@ -1,0 +1,18 @@
+% Write a MATLAB function y=twice(x) that adds an additional element between
+% neighboring elements of an arbitrary length vector x (where index n starts at
+% 0). The additional elements are equal to the average value of their neighboring
+% elements
+
+function y = twice(x)
+    if length(x) < 2; 
+        y = x;
+        return;
+    end
+
+    y = zeroes(1, 2.*length(x)-1);
+
+    y(1:2:end) = x;
+
+    y(2:2:end) = avg(x(n-1),x(n+1));
+
+end
